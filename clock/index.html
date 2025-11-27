@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clock</title>
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+        }
+
+        body {
+            height: 100vh;
+            display: grid;
+            place-items: center;
+        }
+
+        #clock {
+            height: 200px;
+            width: 200px;
+            background-color: black;
+            display: grid;
+            place-items: center;
+        }
+
+        #hour {
+            width: 12px;
+            height: 140px;
+            z-index: -2;
+            background-image: linear-gradient(red, black, black);
+        }
+
+        #min {
+            width: 8px;
+            height: 180px;
+            z-index: -1;
+            background-image: linear-gradient(green, black, black);
+        }
+
+        #sec {
+            width: 4px;
+            height: 180px;
+            z-index: 0;
+            background-image: linear-gradient(blue, black, black);
+        }
+
+        .hands {
+            position: absolute;
+        }
+
+        #hour, #min, #sec {
+            /* height: 200px; */
+            border-radius: 75px;
+        }
+        
+
+    </style>
+</head>
+<body>
+    <div id="clock">
+        <div class="hands">
+            <div id="hour"></div>
+        </div>
+        <div class="hands">
+            <div id="min"></div>
+        </div>
+        <div class="hands">
+            <div id="sec"></div>
+        </div>
+    </div>
+    <div id="time"></div>
+    <script>
+        function fun() {
+            let time = new Date();
+            let hour = time.getHours();
+            let min = time.getMinutes();
+            let sec = time.getSeconds();
+
+            document.getElementById("time").innerText = time.toLocaleTimeString();
+
+            let secHand = document.getElementById("sec");
+            secHand.style.transform = `rotate(${(360 / 60) * sec}deg)`;
+
+            let minHand = document.getElementById("min");
+            minHand.style.transform = `rotate(${(360 / 60) * min}deg)`;
+
+            let hourHand = document.getElementById("hour");
+            hourHand.style.transform = `rotate(${(360 / 12) * (hour % 12)}deg)`;
+        }
+        setInterval(fun, 1000);
+    </script>
+</body>
+</html>
